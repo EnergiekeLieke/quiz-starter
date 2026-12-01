@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: var(--quiz-font-titel, Georgia, serif);
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--quiz-goud, 201 162 75));
+  outline-offset: 3px;
+}
+
+/* ─── Quiz ─────────────────────────────────────────────────────
+   Alle kleuren komen uit CSS-variabelen (zie lib/kleur.ts), zodat ze via /beheer aan te passen zijn. */
+
+/* Eigen achtergrondafbeelding: de computerversie vanaf 768 px breed, anders de telefoonversie. Is er maar een, dan geldt die voor alle schermen. */
+/* De laag over de afbeelding zit in dezelfde achtergrond, zodat hij bij elk onderdeel van de kaart onder de tekst ligt. */
+.quiz-achtergrond {
+  background-color: rgb(var(--quiz-nacht));
+  background-image:
+    linear-gradient(rgb(var(--quiz-laag-kleur) / var(--quiz-laag)), rgb(var(--quiz-laag-kleur) / var(--quiz-laag))),
+    var(--quiz-bg-mob, var(--quiz-bg-pc));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+  .quiz-achtergrond {
+    background-image:
+      linear-gradient(rgb(var(--quiz-laag-kleur) / var(--quiz-laag)), rgb(var(--quiz-laag-kleur) / var(--quiz-laag))),
+      var(--quiz-bg-pc, var(--quiz-bg-mob));
+  }
+}
+
+/* De titel schaalt mee met de instelling Grootte van de titel (standaard 100%) */
+.quiz-titel {
+  font-size: calc(1.875rem * var(--quiz-titel-schaal, 1));
+  /* Een lang woord in een grote titel wordt afgebroken in plaats van buiten de kaart te vallen */
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+@media (min-width: 640px) {
+  .quiz-titel {
+    font-size: calc(2.5rem * var(--quiz-titel-schaal, 1));
+  }
+}
+
+/* Zachte gloed bovenaan de pagina */
+.quiz-pagina {
+  background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgb(var(--quiz-goud) / 0.2), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+/* Elk scherm (start, vraag, uitslag) komt zacht binnen */
+@keyframes quiz-binnen {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.quiz-stap {
+  animation: quiz-binnen 0.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-stap { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ─── Kleur aanwijzen in het voorbeeld van /beheer ─────────────
+   Wijs je in de editor een kleurveld aan, dan krijgt de pagina data-markeer="<kleur>". Onderdelen met dat kleurlabel
+   (data-kleur) lichten op, de rest wordt zacht. .quiz-deel zijn losse onderdelen, .quiz-vlak zijn grote vlakken waar andere
+   onderdelen in staan: die krijgen alleen een rand. Bezoekers krijgen dit nooit te zien, want data-markeer staat alleen in het voorbeeld. */
+[data-markeer] .quiz-deel { filter: opacity(0.22) saturate(0.2); transition: filter 0.2s; }
+[data-markeer="achtergrond"] .quiz-deel[data-kleur~="achtergrond"],
+[data-markeer="accent"] .quiz-deel[data-kleur~="accent"],
+[data-markeer="licht"] .quiz-deel[data-kleur~="licht"],
+[data-markeer="primair"] .quiz-deel[data-kleur~="primair"],
+[data-markeer="secundair"] .quiz-deel[data-kleur~="secundair"],
+[data-markeer="tekst"] .quiz-deel[data-kleur~="tekst"] { filter: drop-shadow(0 0 2px #ff2d95) drop-shadow(0 0 6px #ff2d95); }
+[data-markeer="achtergrond"] .quiz-vlak[data-kleur~="achtergrond"],
+[data-markeer="accent"] .quiz-vlak[data-kleur~="accent"],
+[data-markeer="licht"] .quiz-vlak[data-kleur~="licht"],
+[data-markeer="primair"] .quiz-vlak[data-kleur~="primair"],
+[data-markeer="secundair"] .quiz-vlak[data-kleur~="secundair"],
+[data-markeer="tekst"] .quiz-vlak[data-kleur~="tekst"],
+.quiz-vlak[data-markeer="licht"][data-kleur~="licht"] { outline: 4px solid #ff2d95; outline-offset: -4px; }
+
+/* Een kop die na een stap de focus krijgt (voor schermlezers) hoeft geen rand te tonen: er valt niets te bedienen */
+[tabindex='-1']:focus-visible {
+  outline: none;
+}

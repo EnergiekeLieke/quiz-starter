@@ -1,0 +1,65 @@
+{
+  "type": "persoonlijkheid",
+  "titel": "Welk type reiziger ben jij?",
+  "ondertitel": "Zes vragen en je weet het.",
+  "intro": "Dit is een voorbeeldquiz. Pas alles aan in je beheerpagina: de vragen, de uitkomsten en welk antwoord bij welke uitkomst hoort.",
+  "footer": "Gemaakt met de quiz-starter",
+  "thema": "fris",
+  "uitkomsten": [
+    { "id": "avonturier", "naam": "De Avonturier", "tekst": "Jij gaat het liefst op pad zonder plan. Het mooiste vind je wat je niet had verwacht. Neem een kleine rugzak mee en een open blik." },
+    { "id": "genieter", "naam": "De Genieter", "tekst": "Jij reist om te voelen. Een goed terras, een lekker bed en tijd om niets te doen. Plan elke dag één mooie plek en laat de rest over aan de dag." },
+    { "id": "ontdekker", "naam": "De Ontdekker", "tekst": "Jij wilt weten hoe het zit. Musea, verhalen en mensen die je iets leren. Maak vooraf een lijstje, maar laat ruimte voor een omweg." }
+  ],
+  "vragen": [
+    {
+      "tekst": "Hoe begin jij het liefst je vakantiedag?",
+      "antwoorden": [
+        { "tekst": "Met de rugzak op en kijken waar de dag heen gaat", "punten": { "avonturier": 1 } },
+        { "tekst": "Lang ontbijten en rustig wakker worden", "punten": { "genieter": 1 } },
+        { "tekst": "Met een plattegrond en een plan voor vandaag", "punten": { "ontdekker": 1 } }
+      ]
+    },
+    {
+      "tekst": "Wat neem je mee naar huis?",
+      "antwoorden": [
+        { "tekst": "Een verhaal dat niemand gelooft", "punten": { "avonturier": 1 } },
+        { "tekst": "Een gevoel van ontspanning", "punten": { "genieter": 1 } },
+        { "tekst": "Een boek of een nieuw inzicht", "punten": { "ontdekker": 1 } }
+      ]
+    },
+    {
+      "tekst": "Waar slaap je het liefst?",
+      "antwoorden": [
+        { "tekst": "In een tent of hostel, hoe simpeler hoe beter", "punten": { "avonturier": 1 } },
+        { "tekst": "In een mooi hotel met een goed bed", "punten": { "genieter": 1 } },
+        { "tekst": "Bij een lokale gastheer die me alles vertelt", "punten": { "ontdekker": 1 } }
+      ]
+    },
+    {
+      "tekst": "Het regent de hele dag. Wat doe jij?",
+      "antwoorden": [
+        { "tekst": "Regenjas aan en toch naar buiten", "punten": { "avonturier": 1 } },
+        { "tekst": "Lekker binnen blijven met koffie en een boek", "punten": { "genieter": 1 } },
+        { "tekst": "Naar een museum of een bijzondere winkel", "punten": { "ontdekker": 1 } }
+      ]
+    },
+    {
+      "tekst": "Hoe plan je je reis?",
+      "antwoorden": [
+        { "tekst": "Een vliegticket en we zien wel", "punten": { "avonturier": 1 } },
+        { "tekst": "Een fijne plek en daar blijven", "punten": { "genieter": 1 } },
+        { "tekst": "Een route met alle bezienswaardigheden", "punten": { "ontdekker": 1 } }
+      ]
+    },
+    {
+      "tekst": "Wat is voor jou een geslaagde reis?",
+      "antwoorden": [
+        { "tekst": "Ik ben iets tegengekomen wat ik niet zocht", "punten": { "avonturier": 1 } },
+        { "tekst": "Ik kom uitgerust thuis", "punten": { "genieter": 1 } },
+        { "tekst": "Ik heb veel nieuws gezien en geleerd", "punten": { "ontdekker": 1 } }
+      ]
+    }
+  ],
+  "uitslagKnop": { "aan": false, "label": "Bekijk mijn aanbod", "url": "" },
+  "formulierKnop": { "aan": false, "label": "Ontvang tips in je mail", "url": "" }
+}

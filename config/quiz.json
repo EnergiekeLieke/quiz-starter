@@ -1,0 +1,63 @@
+{
+  "type": "kennis",
+  "titel": "Hoe goed ken jij Nederland?",
+  "ondertitel": "Vijf vragen, één uitslag. Hoeveel weet jij?",
+  "intro": "Dit is een voorbeeldquiz. Pas alles aan in je beheerpagina: de vragen, de antwoorden en de uitslag.",
+  "footer": "Gemaakt met de quiz-starter",
+  "thema": "fris",
+  "vragen": [
+    {
+      "tekst": "Wat is de hoofdstad van Nederland?",
+      "uitleg": "Amsterdam is de hoofdstad. De regering zit wel in Den Haag.",
+      "antwoorden": [
+        { "tekst": "Den Haag", "goed": false },
+        { "tekst": "Amsterdam", "goed": true },
+        { "tekst": "Rotterdam", "goed": false }
+      ]
+    },
+    {
+      "tekst": "Welke kleur heeft de bovenste baan van de Nederlandse vlag?",
+      "uitleg": "De vlag is rood, wit en blauw, van boven naar beneden.",
+      "antwoorden": [
+        { "tekst": "Blauw", "goed": false },
+        { "tekst": "Wit", "goed": false },
+        { "tekst": "Rood", "goed": true }
+      ]
+    },
+    {
+      "tekst": "Hoeveel provincies heeft Nederland?",
+      "uitleg": "Nederland heeft 12 provincies, van Groningen tot Limburg.",
+      "antwoorden": [
+        { "tekst": "10", "goed": false },
+        { "tekst": "12", "goed": true },
+        { "tekst": "14", "goed": false },
+        { "tekst": "16", "goed": false }
+      ]
+    },
+    {
+      "tekst": "Welk eten hoort bij Sinterklaas?",
+      "uitleg": "Pepernoten, taaitaai en speculaas horen bij de Sint.",
+      "antwoorden": [
+        { "tekst": "Pepernoten", "goed": true },
+        { "tekst": "Oliebollen", "goed": false },
+        { "tekst": "Paaseieren", "goed": false }
+      ]
+    },
+    {
+      "tekst": "Op welke dag is het Koningsdag?",
+      "uitleg": "Koningsdag is op 27 april. Valt dat op zondag, dan is het de dag ervoor.",
+      "antwoorden": [
+        { "tekst": "27 april", "goed": true },
+        { "tekst": "30 april", "goed": false },
+        { "tekst": "5 mei", "goed": false }
+      ]
+    }
+  ],
+  "bereiken": [
+    { "vanProcent": 0, "titel": "Je bent nog aan het ontdekken", "tekst": "Geen zorgen, je leert vanzelf. Doe de quiz gerust nog een keer." },
+    { "vanProcent": 60, "titel": "Dat ging goed!", "tekst": "Je weet al best veel. Nog een klein stapje naar een topscore." },
+    { "vanProcent": 100, "titel": "Perfect, alles goed!", "tekst": "Jij kent Nederland op je duimpje. Complimenten." }
+  ],
+  "uitslagKnop": { "aan": false, "label": "Bekijk mijn aanbod", "url": "" },
+  "formulierKnop": { "aan": false, "label": "Ontvang tips in je mail", "url": "" }
+}
