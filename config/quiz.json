@@ -4,7 +4,8 @@
   "ondertitel": "Vijf vragen, één uitslag. Hoeveel weet jij?",
   "intro": "Dit is een voorbeeldquiz. Pas alles aan in je beheerpagina: de vragen, de antwoorden en de uitslag.",
   "footer": "Gemaakt met de quiz-starter",
-  "thema": "fris",
+  "thema": "energiekelieke",
+  "lettertype": "serif",
   "vragen": [
     {
       "tekst": "Wat is de hoofdstad van Nederland?",

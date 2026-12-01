@@ -49,6 +49,11 @@ export const QUIZ_TYPE_NAMEN: Record<QuizType, string> = {
 // "Eigen huisstijl" is een neutrale basis om met je eigen kleuren, lettertypes, logo en achtergrond te vullen.
 // Elk thema is gecontroleerd op leesbaarheid, en tekst op gekleurde vlakken wordt automatisch leesbaar gekozen (zie lib/kleur.ts).
 export const THEMAS = {
+  energiekelieke: {
+    naam: 'Energieke Lieke',
+    omschrijving: 'De huisstijl van Energieke Lieke: crème, donkergroen en terracotta',
+    kleuren: { achtergrond: '#3b5633', accent: '#f4c293', licht: '#fcebdc', primair: '#3b5633', secundair: '#9e3816', tekst: '#2a3a3c' },
+  },
   fris: {
     naam: 'Fris',
     omschrijving: 'Diepblauw met geel, helder en energiek',
@@ -83,7 +88,7 @@ export const THEMAS = {
 
 export type ThemaNaam = keyof typeof THEMAS;
 export const THEMA_SLEUTELS = Object.keys(THEMAS) as ThemaNaam[];
-export const STANDAARD_THEMA: ThemaNaam = 'fris';
+export const STANDAARD_THEMA: ThemaNaam = 'energiekelieke';
 
 type Kleurenset = { achtergrond: string; accent: string; licht: string; primair: string; secundair: string; tekst: string };
 

@@ -4,7 +4,8 @@
   "ondertitel": "Zes vragen en je weet het.",
   "intro": "Dit is een voorbeeldquiz. Pas alles aan in je beheerpagina: de vragen, de uitkomsten en welk antwoord bij welke uitkomst hoort.",
   "footer": "Gemaakt met de quiz-starter",
-  "thema": "fris",
+  "thema": "energiekelieke",
+  "lettertype": "serif",
   "uitkomsten": [
     { "id": "avonturier", "naam": "De Avonturier", "tekst": "Jij gaat het liefst op pad zonder plan. Het mooiste vind je wat je niet had verwacht. Neem een kleine rugzak mee en een open blik." },
     { "id": "genieter", "naam": "De Genieter", "tekst": "Jij reist om te voelen. Een goed terras, een lekker bed en tijd om niets te doen. Plan elke dag één mooie plek en laat de rest over aan de dag." },

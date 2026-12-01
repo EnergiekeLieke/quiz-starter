@@ -1,5 +1,11 @@
 # Wat is er nieuw
 
+## v1.1.0
+
+- Nieuw thema: Energieke Lieke, met crème, donkergroen en terracotta. Het is nu ook het thema waarmee een nieuwe quiz begint.
+- De voorbeeldquizzen gebruiken het nieuwe thema en een serif-lettertype voor de titels.
+- Jouw eigen thema, kleuren en lettertypes veranderen niet: die staan in je eigen opslag.
+
 ## v1.0.0
 
 - De eerste versie van de quiz-starter: een quiz voor je klanten, met een eigen beheerpagina waarin je alles instelt.
