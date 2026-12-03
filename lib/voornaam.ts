@@ -52,6 +52,7 @@ export function metVoornaam(config: QuizConfig, voornaam: string): QuizConfig {
     opties: { ...config.opties, delenTekst: v(config.opties.delenTekst) },
     uitslagKnop: knop(config.uitslagKnop),
     formulierKnop: knop(config.formulierKnop),
+    koppeling: { ...config.koppeling, kop: v(config.koppeling.kop), tekst: v(config.koppeling.tekst), toestemmingTekst: v(config.koppeling.toestemmingTekst), bedankTekst: v(config.koppeling.bedankTekst) },
     vragen: config.vragen.map((q) => ({
       ...q,
       tekst: v(q.tekst),

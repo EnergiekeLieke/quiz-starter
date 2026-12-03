@@ -23,7 +23,7 @@ function regels(tekst: string, breedte: number, lettergrootte: number): number {
 
 const regelHoogte = (n: number, lettergrootte: number, factor = 1.4) => n * lettergrootte * factor;
 
-type Schermdata = Pick<QuizConfig, 'type' | 'titel' | 'ondertitel' | 'intro' | 'logoUrl' | 'titelGrootte' | 'footer' | 'vragen' | 'uitkomsten' | 'bereiken' | 'opties' | 'uitslagKnop' | 'formulierKnop'>;
+type Schermdata = Pick<QuizConfig, 'type' | 'titel' | 'ondertitel' | 'intro' | 'logoUrl' | 'startAfbeelding' | 'titelGrootte' | 'footer' | 'vragen' | 'uitkomsten' | 'bereiken' | 'opties' | 'uitslagKnop' | 'formulierKnop' | 'koppeling'>;
 
 function kaartHoogte(c: Schermdata, kaartBreedte: number): number {
   const breed = kaartBreedte >= 560;
@@ -35,10 +35,10 @@ function kaartHoogte(c: Schermdata, kaartBreedte: number): number {
   const titelPx = (breed ? 36 : 28) * (c.titelGrootte / 100);
 
   // Startscherm
-  const start = vert + logo + regelHoogte(regels(c.titel, binnen, titelPx), titelPx, 1.2) + 12
+  const start = vert + (c.startAfbeelding ? (breed ? 260 : 196) : c.logoUrl ? logo : 76) + regelHoogte(regels(c.titel, binnen, titelPx), titelPx, 1.2) + 12
     + (c.ondertitel ? regelHoogte(regels(c.ondertitel, binnen, 18), 18) + 12 : 0)
     + (c.intro ? regelHoogte(regels(c.intro, binnen, 16), 16, 1.5) + 12 : 0)
-    + 80 + voet;
+    + 140 + voet;
 
   // Een vraag, in het langste geval (met uitleg open, bij een kennisquiz met directe feedback)
   const vraagPx = breed ? 24 : 20;
@@ -54,9 +54,15 @@ function kaartHoogte(c: Schermdata, kaartBreedte: number): number {
   // Uitslag: de langste uitslag, met alle knoppen
   const teksten = c.type === 'kennis' ? c.bereiken.map((b) => ({ k: b.titel, t: b.tekst, a: b.afbeelding })) : c.uitkomsten.map((u) => ({ k: u.naam, t: u.tekst, a: u.afbeelding }));
   const knoppen = [c.uitslagKnop, c.formulierKnop].filter((k) => k.aan).length + 1 + (c.opties.delen ? 1 : 0) + (c.opties.opnieuw ? 1 : 0);
+  // Het inschrijfformulier: kop, eventueel voornaam, e-mail, toestemming en knop (gemeten op een telefoon, ongeveer 380 px met voornaam)
+  const k = c.koppeling;
+  const formulier = k.aan
+    ? 130 + (k.voornaamVragen ? 80 : 0) + 80 + regelHoogte(regels(k.toestemmingTekst || 'x'.repeat(110), binnen - 56, 14), 14, 1.5)
+      + (k.tekst ? regelHoogte(regels(k.tekst, binnen - 40, 14), 14, 1.5) + 8 : 0) + 70
+    : 0;
   const uitslag = (teksten.length ? teksten : [{ k: '', t: '', a: '' }]).reduce((max, x) => {
     const h = vert + logo + 90 + regelHoogte(regels(x.k, binnen, 28), 28, 1.2) + 12 + (x.t ? regelHoogte(regels(x.t, binnen, 16), 16, 1.5) + 12 : 0)
-      + (x.a ? 220 : 0) + knoppen * 56 + voet;
+      + (x.a ? 220 : 0) + formulier + knoppen * 56 + voet;
     return Math.max(max, h);
   }, 0);
 
@@ -82,8 +88,8 @@ export function adviesIframeHoogte(config: Schermdata, breedte = 600): number {
   const w = Math.max(280, Math.min(1400, Math.round(Number.isFinite(breedte) ? breedte : 600)));
   const kaart = Math.min(w - EMBED_RAND, MAX_KAARTBREEDTE);
   const hoogte = kaartHoogte(config, kaart) + EMBED_RAND;
-  // Een marge voor verschillen in lettertype, afgerond op 50
-  return Math.ceil((hoogte + 40) / 50) * 50;
+  // Een marge voor verschillen in lettertype (gemeten: de schatting zat op 360 px 5 px te laag), afgerond op 50
+  return Math.ceil((hoogte + 60) / 50) * 50;
 }
 
 

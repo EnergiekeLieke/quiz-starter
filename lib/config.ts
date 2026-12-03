@@ -261,6 +261,32 @@ function metIds<T extends { id: string }>(uitkomsten: T[]): T[] {
   });
 }
 
+// Koppeling met een mailprogramma: de bezoeker laat op de uitslag zijn e-mailadres achter. De sleutel van het mailprogramma staat NIET hier,
+// maar als omgevingsvariabele in Vercel (zie lib/koppeling). Hier staan alleen keuzes en teksten.
+export const MAIL_PROVIDERS = ['mailblue'] as const;
+export type MailProviderId = (typeof MAIL_PROVIDERS)[number];
+export const MAIL_PROVIDER_NAMEN: Record<MailProviderId, string> = { mailblue: 'MailBlue (ActiveCampaign)' };
+
+const koppelingSchema = z.object({
+  aan:            z.boolean().default(false),
+  provider:       z.enum(MAIL_PROVIDERS, { error: 'Kies een van de beschikbare opties' }).default('mailblue'),
+  // Leeg betekent: de standaardtekst
+  kop:            tekstVeld(80),
+  tekst:          tekstVeld(300),
+  voornaamVragen: z.boolean().default(true),
+  toestemmingTekst: tekstVeld(300),
+  privacyUrl:     knopUrl.default(''),
+  // Het nummer van de lijst in het mailprogramma, gekozen uit een keuzelijst in beheer
+  lijstId:        z.string().trim().max(40).default(''),
+  // Een vaste tag voor iedereen die de quiz invult. Is er ook een tag per uitslag, dan begint die met deze tekst (of de titel van de quiz).
+  tagAlgemeen:    z.string().trim().max(60, 'De tag is te lang (maximaal 60 tekens)').default(''),
+  tagPerUitslag:  z.boolean().default(false),
+  // Het nummer van een eigen veld in het mailprogramma voor de uitslag en voor de score
+  veldUitslagId:  z.string().trim().max(20).default(''),
+  veldScoreId:    z.string().trim().max(20).default(''),
+  bedankTekst:    tekstVeld(200),
+});
+
 export const configSchema = z
   .object({
     type:       z.enum(QUIZ_TYPES, { error: 'Kies kennisquiz of persoonlijkheidsquiz' }).default('kennis'),
@@ -270,6 +296,8 @@ export const configSchema = z
     intro:      z.string().max(600, 'De introtekst is te lang (maximaal 600 tekens)').default(''),
     footer:     z.string().trim().max(200, 'De voettekst is te lang').default(''),
     logoUrl:    afbeeldingUrl.default(''),
+    // Een brede afbeelding bovenaan het startscherm (vervangt de ronde badge)
+    startAfbeelding: afbeeldingUrl.default(''),
     // Grootte van de titel in procenten van de standaardgrootte
     titelGrootte: z.number({ error: 'Kies een grootte voor de titel' }).int('Een heel getal graag').min(60, 'De titel mag niet kleiner dan 60%').max(200, 'De titel mag niet groter dan 200%').default(100),
     lettertype: z.enum(LETTERTYPE_SLEUTELS, { error: 'Kies een van de beschikbare opties' }).default('sans'),
@@ -289,6 +317,7 @@ export const configSchema = z
     // Knoppen onder de uitslag, voor alle uitslagen samen (een uitkomst of uitslag kan een eigen knop hebben)
     uitslagKnop: knopSchema.default(GEEN_KNOP),
     formulierKnop: knopSchema.default(GEEN_KNOP),
+    koppeling:  koppelingSchema.prefault({}),
   })
   .transform((c) => ({ ...c, uitkomsten: metIds(c.uitkomsten) }));
 
@@ -302,9 +331,10 @@ export type QuizKleuren = QuizConfig['kleuren'];
 
 // ─── Hulpfuncties ─────────────────────────────────────────────
 const VELDNAMEN: Record<string, string> = {
-  type: 'soort quiz', titel: 'titel', ondertitel: 'ondertitel', intro: 'introtekst', footer: 'voettekst', logoUrl: 'logo', thema: 'thema',
+  type: 'soort quiz', titel: 'titel', ondertitel: 'ondertitel', intro: 'introtekst', footer: 'voettekst', logoUrl: 'logo', startAfbeelding: 'afbeelding op het startscherm', thema: 'thema',
   vragen: 'vragen', antwoorden: 'antwoorden', tekst: 'tekst', afbeelding: 'afbeelding', uitleg: 'uitleg', goed: 'goed antwoord', punten: 'punten',
   uitkomsten: 'uitkomsten', naam: 'naam', bereiken: 'uitslagen', vanProcent: 'vanaf percentage', id: 'id',
+  koppeling: 'koppeling met je mailprogramma', provider: 'mailprogramma', kop: 'kop boven het formulier', voornaamVragen: 'voornaam vragen', toestemmingTekst: 'toestemmingstekst', privacyUrl: 'link naar je privacyverklaring', lijstId: 'lijst', tagAlgemeen: 'tag', tagPerUitslag: 'tag per uitslag', veldUitslagId: 'veld voor de uitslag', veldScoreId: 'veld voor de score', bedankTekst: 'bedanktekst',
   uitslagKnop: 'knop onder de uitslag', formulierKnop: 'knop naar je formulier', knop: 'knop', aan: 'aan', label: 'tekst op de knop', url: 'link',
   kleuren: 'kleuren', achtergrond: 'achtergrondkleur', accent: 'accentkleur', licht: 'lichte kleur', primair: 'primaire kleur', secundair: 'secundaire kleur',
   lettertype: 'lettertype', lettertypes: 'lettertypes', opties: 'opties', knoppen: 'knoppen', openen: 'openen',

@@ -1,5 +1,16 @@
 # Wat is er nieuw
 
+## v1.2.0
+
+- Nieuw tabblad Koppeling: laat je bezoekers op de uitslag hun e-mailadres achterlaten. Het komt direct in MailBlue (ActiveCampaign), op de lijst die jij kiest.
+- Per uitslag een tag (bijvoorbeeld "Mijn quiz: De Dromer") en de uitslag en de score in een eigen veld, zodat je mails per uitslag kunt sturen.
+- Lijst, tags en velden kies je uit een keuzelijst in je beheerpagina. De sleutel van MailBlue zet je als omgevingsvariabele in Vercel (zie het tabblad) en komt nooit in je instellingen te staan.
+- Het formulier vraagt altijd om toestemming (het vinkje staat nooit vooraf aan) en toont een link naar je privacyverklaring. Er is een verborgen veld en een beperking tegen misbruik.
+- Zonder koppeling verandert er niets: de quiz bewaart nog steeds niets over je bezoekers.
+- Mooiere schermen: het startscherm en de uitslag zijn links uitgelijnd. Het startscherm heeft een badge (of een eigen afbeelding bovenaan, in te stellen bij Algemeen), het aantal vragen en een inschatting van de tijd, en een grotere startknop.
+- De uitslag van een kennisquiz toont een scorering die zich vult, en bij een mooie uitslag (vanaf 70% goed, of bij een persoonlijkheidsquiz) valt er confetti.
+- Antwoorden zijn kaarten met een letter (A, B, C) en reageren zacht als je kiest. Animaties staan uit voor wie bewegingen heeft uitgezet.
+
 ## v1.1.0
 
 - Nieuw thema: Energieke Lieke, met crème, donkergroen en terracotta. Het is nu ook het thema waarmee een nieuwe quiz begint.

@@ -12,7 +12,7 @@ interface Props {
   gewijzigd: boolean;
   /** Dingen die nog niet goed staan (zie controleQuiz) */
   aandachtspunten: Aandachtspunt[];
-  naarTab: (tab: 'Algemeen' | 'Vragen' | 'Uitslag') => void;
+  naarTab: (tab: 'Algemeen' | 'Vragen' | 'Uitslag' | 'Koppeling') => void;
 }
 
 export default function DelenTab({ config, gewijzigd, aandachtspunten, naarTab }: Props) {
@@ -56,7 +56,7 @@ export default function DelenTab({ config, gewijzigd, aandachtspunten, naarTab }
             {aandachtspunten.map((a) => (
               <li key={a.tekst} className="flex flex-wrap items-center gap-2 text-amber-900">
                 <span className="flex-1">{a.tekst}</span>
-                <button type="button" onClick={() => naarTab(a.tab)} className={KNOP}>Naar {a.tab === 'Vragen' ? 'de vragen' : a.tab === 'Uitslag' ? 'de uitslag' : 'algemeen'}</button>
+                <button type="button" onClick={() => naarTab(a.tab)} className={KNOP}>Naar {a.tab === 'Vragen' ? 'de vragen' : a.tab === 'Uitslag' ? 'de uitslag' : a.tab === 'Koppeling' ? 'de koppeling' : 'algemeen'}</button>
               </li>
             ))}
           </ul>
@@ -71,7 +71,7 @@ export default function DelenTab({ config, gewijzigd, aandachtspunten, naarTab }
           <a href="/" target="_blank" rel="noopener noreferrer" className={`${KNOP} inline-block`}>Open de quiz</a>
         </div>
         <p className="text-xs text-slate-500">
-          Er wordt niets over je bezoekers opgeslagen: geen antwoorden, geen e-mailadressen en geen cookies. Wil je wel weten wie de quiz heeft gedaan? Zet dan op de uitslag een knop naar een formulier, bijvoorbeeld van je mailprogramma (bij Uitslag).
+          De quiz zelf bewaart niets over je bezoekers: geen antwoorden en geen cookies. Wil je wel weten wie de quiz heeft gedaan? Zet dan bij Koppeling een inschrijfformulier op de uitslag, of bij Uitslag een knop naar een formulier van je mailprogramma. Met de koppeling gaat het e-mailadres rechtstreeks naar jouw mailprogramma en geef je in je privacyverklaring aan dat je het zo verzamelt.
         </p>
         {config.type === 'kennis' && (
           <p className="text-xs text-slate-500">

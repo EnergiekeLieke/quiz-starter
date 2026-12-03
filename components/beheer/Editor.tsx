@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import AlgemeenTab from '@/components/beheer/AlgemeenTab';
 import DelenTab from '@/components/beheer/DelenTab';
+import KoppelingTab from '@/components/beheer/KoppelingTab';
 import { isObject } from '@/components/beheer/hulp';
 import UiterlijkTab from '@/components/beheer/UiterlijkTab';
 import UitslagTab from '@/components/beheer/UitslagTab';
@@ -20,7 +21,7 @@ import { PROMPT_KENNIS, PROMPT_PERSOONLIJKHEID } from '@/lib/promptTeksten';
 import { controleQuiz } from '@/lib/scoring';
 import type { VersieInfo } from '@/lib/versie';
 
-const TABS = ['Algemeen', 'Vragen', 'Uitslag', 'Uiterlijk', 'Delen', 'Importeren', 'Updates'] as const;
+const TABS = ['Algemeen', 'Vragen', 'Uitslag', 'Koppeling', 'Uiterlijk', 'Delen', 'Importeren', 'Updates'] as const;
 type Tab = (typeof TABS)[number];
 
 // Geplakte JSON (bijvoorbeeld van Claude) mag onvolledig zijn: wat ontbreekt blijft zoals het nu is.
@@ -145,8 +146,8 @@ export default function Editor({ beginConfig, modus, versie: beginVersie }: { be
       setConfig({
         ...nieuw,
         thema: config.thema, kleuren: config.kleuren, lettertype: config.lettertype, lettertypes: config.lettertypes,
-        eigenLettertype: config.eigenLettertype, eigenLettertype2: config.eigenLettertype2, logoUrl: config.logoUrl, titelGrootte: config.titelGrootte,
-        opties: config.opties, knoppen: config.knoppen,
+        eigenLettertype: config.eigenLettertype, eigenLettertype2: config.eigenLettertype2, logoUrl: config.logoUrl, startAfbeelding: config.startAfbeelding, titelGrootte: config.titelGrootte,
+        opties: config.opties, knoppen: config.knoppen, koppeling: config.koppeling,
       });
       setBericht({ soort: 'ok', regels: [`Je quiz is nu een ${type === 'kennis' ? 'kennisquiz' : 'persoonlijkheidsquiz'}, met een voorbeeld om aan te passen.`] });
       setPreviewTeller((t) => t + 1);
@@ -348,6 +349,7 @@ export default function Editor({ beginConfig, modus, versie: beginVersie }: { be
             {tab === 'Algemeen' && <AlgemeenTab config={config} setConfig={setConfig} kiesType={kiesType} />}
             {tab === 'Vragen' && <VragenTab config={config} setConfig={setConfig} naarUitslag={() => setTab('Uitslag')} />}
             {tab === 'Uitslag' && <UitslagTab config={config} setConfig={setConfig} />}
+            {tab === 'Koppeling' && <KoppelingTab config={config} setConfig={setConfig} />}
             {tab === 'Uiterlijk' && <UiterlijkTab config={config} setConfig={setConfig} opMarkeer={markeerKleur} />}
             {tab === 'Delen' && <DelenTab config={config} gewijzigd={gewijzigd} aandachtspunten={aandachtspunten} naarTab={setTab} />}
             {tab === 'Updates' && <UpdatesTab versie={versie} opVersie={setVersie} gewijzigd={gewijzigd} bezig={bezig} kanOpslaan={controle.ok} opOpslaan={() => void bewaar()} />}

@@ -1,6 +1,6 @@
 'use client';
 
-import type { SetConfig } from '@/components/beheer/hulp';
+import { AfbeeldingVeld, type SetConfig } from '@/components/beheer/hulp';
 import OpmaakVeld from '@/components/beheer/OpmaakVeld';
 import { INPUT, Veld } from '@/components/beheer/velden';
 import { QUIZ_TYPES, QUIZ_TYPE_NAMEN, type QuizConfig, type QuizType } from '@/lib/config';
@@ -65,6 +65,7 @@ export default function AlgemeenTab({ config, setConfig, kiesType }: Props) {
       </Veld>
       <Veld label="Ondertitel"><input className={INPUT} value={config.ondertitel} maxLength={160} onChange={(e) => zet('ondertitel', e.target.value)} /></Veld>
       <OpmaakVeld label="Introtekst op het startscherm" hint={`${config.intro.length} van 600 tekens`} value={config.intro} maxLength={600} rows={3} onChange={(intro) => zet('intro', intro)} />
+      <AfbeeldingVeld label="Afbeelding bovenaan het startscherm (optioneel)" waarde={config.startAfbeelding ?? ''} onChange={(url) => zet('startAfbeelding', url)} />
       <Veld label="Tekst onderaan"><input className={INPUT} value={config.footer} maxLength={200} onChange={(e) => zet('footer', e.target.value)} /></Veld>
 
       <fieldset className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">

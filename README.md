@@ -7,7 +7,7 @@ Je kiest uit twee soorten quiz:
 - **Kennisquiz**: elke vraag heeft een goed antwoord. Je bezoeker ziet zijn score, met een uitslag die past bij het aantal goede antwoorden. Bijvoorbeeld: "Hoe goed ken jij je huid?"
 - **Persoonlijkheidsquiz**: elk antwoord hoort bij een uitkomst (een type). Je bezoeker ziet welk type hij of zij is. Bijvoorbeeld: "Welk type ondernemer ben jij?"
 
-Na de uitslag stuur je je bezoeker door met een knop naar je aanbod en een knop naar een formulier, zodat je bezoekers hun e-mailadres bij je eigen mailprogramma achterlaten. De quiz zelf bewaart niets over je bezoekers.
+Na de uitslag stuur je je bezoeker door met een knop naar je aanbod. Je bezoekers kunnen ook direct op de uitslag hun e-mailadres achterlaten: dat komt in je MailBlue, met een tag per uitslag. De quiz zelf bewaart niets over je bezoekers.
 
 ## In 4 stappen live
 
@@ -35,6 +35,7 @@ Je ziet links de instellingen en rechts direct een voorbeeld. Je begint met een 
 - **Algemeen**: kies het soort quiz, vul de titel, de ondertitel en de introtekst in en zet opties aan of uit: een voortgangsbalk, vragen en antwoorden door elkaar, direct zien of het goed was, een terugknop, een overzicht na afloop en een knop om te delen. Hier staan ook alle vaste teksten van de pagina.
 - **Vragen**: voeg tot 20 vragen toe, elk met 2 tot 6 antwoorden en eventueel een afbeelding. Bij een kennisquiz kies je het goede antwoord en schrijf je een uitleg. Bij een persoonlijkheidsquiz kies je bij elk antwoord bij welke uitkomst het hoort (of geef je punten aan meer uitkomsten).
 - **Uitslag**: bij een kennisquiz maak je uitslagen vanaf een percentage goed. Bij een persoonlijkheidsquiz maak je de uitkomsten. Elke uitslag heeft een titel, tekst, afbeelding en eventueel een eigen knop. Daaronder stel je de knop naar je aanbod en de knop naar je formulier in.
+- **Koppeling** (optioneel): laat bezoekers op de uitslag hun e-mailadres achterlaten, direct in je MailBlue. Zie hieronder.
 - **Uiterlijk**: kies een thema (Fris, Zacht, Donker, Speels, Bos of Eigen huisstijl) en pas de kleuren aan. Kies lettertypes, upload je eigen lettertype, je logo en een eigen achtergrondafbeelding.
 - **Delen**: je link, een kant-en-klare embedcode om te kopiëren en een controle voordat je de quiz deelt.
 
@@ -54,6 +55,17 @@ Let op: zet de maat als losse onderdelen (`width` en `height`) in de code en nie
 
 De quiz laat telkens één scherm zien: de start, een vraag of de uitslag. De hoogte in de embedcode is geschat voor je hoogste scherm. Loop je quiz in het voorbeeld een keer helemaal door en kijk of de hoogte klopt. Is een vraag veel langer dan de andere, vul dan zelf een grotere hoogte in.
 
+## Koppeling met MailBlue (optioneel)
+
+Met het tabblad **Koppeling** komt het e-mailadres van je bezoekers direct op een lijst in MailBlue (ActiveCampaign), met een tag per uitslag en de uitslag en de score in een eigen veld. Je kunt dan bijvoorbeeld een andere mail sturen aan wie "De Dromer" kreeg dan aan wie "De Doener" kreeg.
+
+1. Open in MailBlue je instellingen, ga naar **Ontwikkelaar** en kopieer de URL en de API-sleutel.
+2. Ga in Vercel naar je project, dan **Settings**, dan **Environment Variables**. Maak twee variabelen aan: `MAILBLUE_API_URL` (de URL) en `MAILBLUE_API_KEY` (de sleutel).
+3. Ga naar **Deployments** en deploy opnieuw. Een nieuwe variabele werkt pas na een nieuwe deploy.
+4. Open het tabblad **Koppeling**, klik op **Test verbinding**, kies je lijst en vul je privacyverklaring in. Zet het formulier aan.
+
+De sleutel staat alleen in Vercel, nooit in je instellingen of in de code. Het formulier vraagt altijd om toestemming, en jij bent verantwoordelijk voor wat je met de adressen doet: noem het in je privacyverklaring. Een bevestigingsmail (dubbele opt-in) stel je zelf in met een automatisering in MailBlue.
+
 ## Laat Claude de vragen schrijven
 
 Open het tabblad **Importeren**:
@@ -69,7 +81,7 @@ Je kleuren en logo blijven staan, alleen de vragen en uitslagen worden vervangen
 
 - De bezoeker start de quiz, krijgt de vragen één voor één en ziet aan het eind zijn uitslag.
 - Bij een kennisquiz ziet hij na elk antwoord meteen of het goed was, met de uitleg (als je dat aanzet).
-- Er wordt niets over bezoekers opgeslagen: geen antwoorden, geen e-mailadressen en geen cookies. Wil je wel weten wie de quiz heeft gedaan? Zet dan op de uitslag een knop naar een formulier van je mailprogramma.
+- De quiz zelf bewaart niets over bezoekers: geen antwoorden en geen cookies. Zet je de koppeling met MailBlue aan, dan gaat het e-mailadres dat een bezoeker zelf invult rechtstreeks naar jouw mailprogramma. Liever een eigen formulier? Zet dan op de uitslag een knop naar dat formulier.
 - Let op bij een kennisquiz: de goede antwoorden staan in de paginabron. Een bezoeker die slim zoekt kan dus spieken. Voor een leuke quiz is dat prima, voor een toets of examen is deze starter niet bedoeld.
 - Wil je je bezoekers met hun voornaam begroeten? Zet `{voornaam}` in je teksten en plak `&voornaam=Lieke` achter het adres in de embedcode.
 

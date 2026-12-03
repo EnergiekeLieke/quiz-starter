@@ -97,3 +97,49 @@ h1, h2, h3 {
 [tabindex='-1']:focus-visible {
   outline: none;
 }
+
+/* Uitslag: de scorering vult zich en een korte regen confetti bij een mooie uitslag */
+.quiz-ring {
+  stroke-dashoffset: var(--ring-doel);
+  animation: quiz-ring 1.1s ease-out 0.25s both;
+}
+@keyframes quiz-ring {
+  from { stroke-dashoffset: var(--ring-c); }
+}
+
+.quiz-stukje {
+  top: -6%;
+  transform: rotate(var(--draai, 0deg));
+  animation-name: quiz-val;
+  animation-timing-function: ease-in;
+  animation-fill-mode: both;
+}
+@keyframes quiz-val {
+  from { top: -6%; opacity: 1; }
+  85% { opacity: 1; }
+  to { top: 104%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-ring { animation: none; }
+  .quiz-feest { display: none; }
+}
+
+/* Antwoordkaarten: een zacht "popje" bij het goede antwoord en een schudje bij een fout antwoord */
+@keyframes quiz-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+@keyframes quiz-schud {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+.quiz-pop { animation: quiz-pop 0.35s ease; }
+.quiz-schud { animation: quiz-schud 0.4s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .quiz-pop, .quiz-schud { animation: none; }
+}

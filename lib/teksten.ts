@@ -40,3 +40,13 @@ export function vulIn(sjabloon: string, waarden: { nr?: number; totaal?: number;
     .replace(/\{score\}/gi, () => String(waarden.score ?? ''))
     .replace(/\{naam\}/gi, () => waarden.naam ?? '');
 }
+
+/** De teksten van het inschrijfformulier op de uitslag: eigen tekst als die is ingevuld, anders de standaardtekst */
+export function koppelingTeksten(k: Pick<QuizConfig['koppeling'], 'kop' | 'tekst' | 'toestemmingTekst' | 'bedankTekst'>) {
+  return {
+    kop: k.kop || 'Ontvang je uitslag per e-mail',
+    tekst: k.tekst,
+    toestemming: k.toestemmingTekst || 'Ja, ik wil mijn uitslag en af en toe tips per e-mail ontvangen. Ik kan me altijd weer uitschrijven.',
+    bedank: k.bedankTekst || 'Gelukt! Check je mailbox.',
+  };
+}

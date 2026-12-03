@@ -1,4 +1,5 @@
 import type { Bereik, QuizConfig, Uitkomst, Vraag } from '@/lib/config';
+import { koppelingOntbreekt } from '@/lib/koppeling/bouw';
 
 // Puur rekenwerk, zonder React: zo is het los te testen.
 // `keuzes[i]` is het nummer van het gekozen antwoord bij vraag i (in de volgorde van de instellingen), of -1 als er niets gekozen is.
@@ -75,7 +76,7 @@ export function alleBeantwoord(keuzes: readonly number[], aantalVragen: number):
 /** Een knop in de controle: waar kan de beheerder het oplossen? */
 export interface Aandachtspunt {
   tekst: string;
-  tab: 'Algemeen' | 'Vragen' | 'Uitslag';
+  tab: 'Algemeen' | 'Vragen' | 'Uitslag' | 'Koppeling';
 }
 
 const leeg = (t: string) => t.trim() === '';
@@ -109,6 +110,9 @@ export function controleQuiz(config: QuizConfig): Aandachtspunt[] {
       const heeftPunten = config.vragen.some((v) => v.antwoorden.some((a) => (a.punten[u.id] ?? 0) > 0));
       if (!heeftPunten) p.push({ tekst: `De uitkomst "${u.naam}" krijgt bij geen enkel antwoord punten, dus niemand krijgt hem.`, tab: 'Vragen' });
     }
+  }
+  if (config.koppeling.aan) {
+    for (const tekst of koppelingOntbreekt(config)) p.push({ tekst: 'Inschrijfformulier: ' + tekst, tab: 'Koppeling' });
   }
   return p;
 }

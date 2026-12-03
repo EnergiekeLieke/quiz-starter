@@ -3,6 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import DeelKnop from '@/components/DeelKnop';
 import EigenLettertypeStijl from '@/components/EigenLettertypeStijl';
+import Feestconfetti from '@/components/Feestconfetti';
+import InschrijfFormulier from '@/components/InschrijfFormulier';
+import ScoreRing from '@/components/ScoreRing';
+import { koppelingOntbreekt } from '@/lib/koppeling/bouw';
 import type { Bereik, QuizConfig, QuizKnop, Uitkomst, Vraag } from '@/lib/config';
 import { cssVariabelen, heeftAchtergrondAfbeelding } from '@/lib/kleur';
 import { maakOpmaak } from '@/lib/opmaak';
@@ -15,6 +19,8 @@ import { metVoornaam } from '@/lib/voornaam';
 // Alleen "goed" en "fout" hebben een vaste kleur (groen en rood), met een teken erbij zodat het niet alleen aan kleur hangt.
 
 const KNOP_HOOFD = 'quiz-deel inline-flex items-center justify-center rounded-full bg-secundair px-6 py-3 text-base font-semibold text-opsec shadow transition hover:brightness-110 focus-visible:outline-goud disabled:cursor-not-allowed disabled:opacity-50';
+const KNOP_START = 'quiz-deel inline-flex items-center justify-center rounded-full bg-secundair px-8 py-4 text-lg font-semibold text-opsec shadow-lg transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-goud';
+const KNOP_DEEL = 'quiz-deel inline-flex items-center justify-center rounded-full border-2 border-goud px-6 py-3 text-base font-semibold text-opach transition hover:bg-goud/20 focus-visible:outline-goud';
 const KNOP_ZACHT = 'quiz-deel inline-flex items-center justify-center rounded-full border border-goud/70 px-5 py-2.5 text-sm text-opach transition hover:bg-goud/20 focus-visible:outline-goud disabled:cursor-not-allowed disabled:opacity-40';
 
 type Scherm = 'start' | 'vraag' | 'uitslag';
@@ -153,14 +159,23 @@ export default function Quiz({ config: ruweConfig, embed = false, preview = fals
     <img src={config.logoUrl} alt="" className="mx-auto mb-4 max-h-16 w-auto max-w-full object-contain sm:max-h-20" />
   );
 
+  const minuten = Math.max(1, Math.round((vragen.length * 15) / 60));
   const startScherm = (
-    <div className="quiz-stap text-center">
-      {logo}
+    <div className="quiz-stap text-left">
+      {config.startAfbeelding ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={config.startAfbeelding} alt="" className="mb-5 h-44 w-full rounded-2xl object-cover sm:h-60" />
+      ) : logo || (
+        <div aria-hidden className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-goud font-titel text-3xl font-bold text-nacht shadow-md">{config.type === 'kennis' ? '?' : '✦'}</div>
+      )}
       <h1 ref={kop} tabIndex={-1} className="quiz-titel quiz-deel font-titel font-bold text-goud outline-none" data-kleur="accent">{config.titel}</h1>
       {config.ondertitel && <p className="font-onder mt-3 text-base opacity-90 sm:text-lg">{maakOpmaak(config.ondertitel)}</p>}
-      {config.intro && <p className="font-onder mx-auto mt-4 max-w-prose whitespace-pre-line text-base leading-relaxed opacity-90">{maakOpmaak(config.intro)}</p>}
-      <p className="mt-2 text-sm opacity-70">{vragen.length === 1 ? '1 vraag' : `${vragen.length} vragen`}</p>
-      <button type="button" onClick={start} className={`${KNOP_HOOFD} mt-6`} data-kleur="secundair">{t.start}</button>
+      {config.intro && <p className="font-onder mt-4 max-w-prose whitespace-pre-line text-base leading-relaxed opacity-90">{maakOpmaak(config.intro)}</p>}
+      <p className="mt-5 flex flex-wrap items-center gap-2 text-sm">
+        <span className="rounded-full border border-goud/60 px-3 py-1 opacity-90">{vragen.length === 1 ? '1 vraag' : `${vragen.length} vragen`}</span>
+        <span className="rounded-full border border-goud/60 px-3 py-1 opacity-90">ongeveer {minuten} {minuten === 1 ? 'minuut' : 'minuten'}</span>
+      </p>
+      <button type="button" onClick={start} className={`${KNOP_START} mt-7`} data-kleur="secundair">{t.start}<span aria-hidden className="ml-2">→</span></button>
     </div>
   );
 
@@ -169,28 +184,31 @@ export default function Quiz({ config: ruweConfig, embed = false, preview = fals
       {logo}
       {opties.toonVoortgang && (
         <div className="mb-5">
-          <p className="text-center text-sm font-medium opacity-90" aria-live="polite">{vulIn(t.voortgang, { nr: positie + 1, totaal: vragen.length })}</p>
+          <p className="text-sm font-medium opacity-90" aria-live="polite">{vulIn(t.voortgang, { nr: positie + 1, totaal: vragen.length })}</p>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-opach/20" role="progressbar" aria-valuemin={0} aria-valuemax={vragen.length} aria-valuenow={positie + 1} aria-label="Voortgang">
             <div className="quiz-deel h-full rounded-full bg-goud transition-all duration-500" data-kleur="accent" style={{ width: `${((positie + 1) / vragen.length) * 100}%` }} />
           </div>
         </div>
       )}
-      <h2 ref={kop} tabIndex={-1} className="font-vraag text-center text-xl font-bold leading-snug outline-none sm:text-2xl">{maakOpmaak(vraag.tekst)}</h2>
+      <h2 ref={kop} tabIndex={-1} className="font-vraag text-xl font-bold leading-snug outline-none sm:text-2xl">{maakOpmaak(vraag.tekst)}</h2>
       <Afbeelding src={vraag.afbeelding} className="mt-4" />
       <div role="group" aria-label="Antwoorden" className="mt-5 space-y-3">
-        {antwoordenVolgorde(vraagNr).map((orig) => {
+        {antwoordenVolgorde(vraagNr).map((orig, pos) => {
           const a = vraag.antwoorden[orig];
           if (!a) return null;
           const gekozenDit = gekozen === orig;
           let stijl = 'border-goud/60 bg-licht text-inkt hover:border-goud hover:bg-licht';
           let teken = '';
+          let letter = 'bg-primair text-oppri';
           if (vastgezet) {
-            if (a.goed) { stijl = 'border-emerald-600 bg-emerald-100 text-emerald-950'; teken = '✓'; }
-            else if (gekozenDit) { stijl = 'border-red-600 bg-red-100 text-red-950'; teken = '✗'; }
-            else stijl = 'border-transparent bg-licht/60 text-inkt/70';
+            if (a.goed) { stijl = 'border-emerald-600 bg-emerald-100 text-emerald-950'; teken = '✓'; letter = 'bg-emerald-600 text-white'; }
+            else if (gekozenDit) { stijl = 'border-red-600 bg-red-100 text-red-950'; teken = '✗'; letter = 'bg-red-600 text-white'; }
+            else { stijl = 'border-transparent bg-licht/60 text-inkt/70'; letter = 'bg-primair/40 text-oppri'; }
           } else if (gekozenDit) {
             stijl = 'border-goud bg-licht text-inkt ring-4 ring-goud/60';
+            letter = 'bg-goud text-nacht';
           }
+          const beweging = vastgezet ? (a.goed ? 'quiz-pop' : gekozenDit ? 'quiz-schud' : '') : 'hover:-translate-y-0.5 hover:shadow-md';
           return (
             <button
               key={orig}
@@ -198,9 +216,10 @@ export default function Quiz({ config: ruweConfig, embed = false, preview = fals
               onClick={() => kies(orig)}
               aria-pressed={gekozenDit}
               aria-disabled={vastgezet}
-              className={`quiz-deel font-antwoord flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-base transition focus-visible:outline-goud ${stijl} ${vastgezet ? 'cursor-default' : ''}`}
+              className={`quiz-deel font-antwoord flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-base transition focus-visible:outline-goud ${stijl} ${beweging} ${vastgezet ? 'cursor-default' : ''}`}
               data-kleur="licht accent"
             >
+              <span aria-hidden className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold transition ${letter}`}>{String.fromCharCode(65 + pos)}</span>
               <span className="flex-1">{maakOpmaak(a.tekst)}</span>
               {teken && <span aria-hidden className="text-lg font-bold">{teken}</span>}
               {vastgezet && a.goed && <span className="sr-only">Goed antwoord</span>}
@@ -241,23 +260,37 @@ export default function Quiz({ config: ruweConfig, embed = false, preview = fals
         afbeelding: bereik?.afbeelding ?? '',
         knop,
         overzicht: opties.toonOverzicht,
+        uitslagIndex: bereik ? config.bereiken.indexOf(bereik) : -1,
+        scoreGetal: u.score,
+        ring: { score: u.score, totaal: u.totaal },
+        feest: u.totaal > 0 && u.score / u.totaal >= 0.7,
       });
     }
     const u = uitslagPersoonlijkheid(config, keuzes);
     const uitkomst: Uitkomst | null = u.uitkomst;
     const knop = uitkomst?.knop.aan ? uitkomst.knop : config.uitslagKnop;
-    return uitslagBlok({ label: t.uitslagKop, score: '', titel: uitkomst?.naam ?? '', tekst: uitkomst?.tekst ?? '', afbeelding: uitkomst?.afbeelding ?? '', knop, overzicht: false });
+    return uitslagBlok({
+      label: t.uitslagKop, score: '', titel: uitkomst?.naam ?? '', tekst: uitkomst?.tekst ?? '', afbeelding: uitkomst?.afbeelding ?? '', knop, overzicht: false,
+      uitslagIndex: uitkomst ? config.uitkomsten.indexOf(uitkomst) : -1,
+      scoreGetal: 0,
+      feest: !!uitkomst,
+    });
   })();
 
-  function uitslagBlok(d: { label: string; score: string; titel: string; tekst: string; afbeelding: string; knop: QuizKnop; overzicht: boolean }) {
+  function uitslagBlok(d: { label: string; score: string; titel: string; tekst: string; afbeelding: string; knop: QuizKnop; overzicht: boolean; uitslagIndex: number; scoreGetal: number; ring?: { score: number; totaal: number }; feest?: boolean }) {
     const compleet = alleBeantwoord(keuzes, vragen.length);
+    const koppelingKlaar = config.koppeling.aan && koppelingOntbreekt(config).length === 0;
     return (
-      <div className="quiz-stap text-center">
+      <div className="quiz-stap text-left">
+        {d.feest && <Feestconfetti />}
         {logo}
         <p className="text-sm font-medium uppercase tracking-wide opacity-80">{d.label}</p>
-        <h2 ref={kop} tabIndex={-1} className="quiz-deel font-titel mt-2 text-3xl font-bold text-goud outline-none sm:text-4xl" data-kleur="accent">
-          {d.score || d.titel}
-        </h2>
+        <div className={d.ring ? 'mt-3 flex flex-wrap items-center gap-x-6 gap-y-2' : ''}>
+          {d.ring && <ScoreRing score={d.ring.score} totaal={d.ring.totaal} />}
+          <h2 ref={kop} tabIndex={-1} className={`quiz-deel font-titel text-3xl font-bold text-goud outline-none sm:text-4xl ${d.ring ? '' : 'mt-2'}`} data-kleur="accent">
+            {d.score || d.titel}
+          </h2>
+        </div>
         <div className="quiz-vlak font-tekst mt-5 rounded-3xl bg-licht p-5 text-left text-inkt sm:p-7" data-kleur="licht">
           {d.score && d.titel && <h3 className="font-titel text-xl font-bold text-primair sm:text-2xl">{d.titel}</h3>}
           <Afbeelding src={d.afbeelding} className={d.score && d.titel ? 'mt-3' : ''} />
@@ -283,12 +316,17 @@ export default function Quiz({ config: ruweConfig, embed = false, preview = fals
           </ol>
         )}
 
-        <div className="mt-6 flex flex-col items-center gap-3">
+        {koppelingKlaar && <InschrijfFormulier koppeling={config.koppeling} uitslagIndex={d.uitslagIndex} score={d.scoreGetal} preview={preview} />}
+        {preview && config.koppeling.aan && !koppelingKlaar && (
+          <p className="font-tekst mt-6 rounded-2xl bg-licht p-3 text-left text-xs text-inkt">Het inschrijfformulier staat aan maar is nog niet compleet: {koppelingOntbreekt(config).join(' ')}</p>
+        )}
+
+        <div className="mt-6 flex flex-col items-start gap-3">
           <LinkKnop knop={d.knop} standaard="Meer informatie" openen={config.knoppen.openen} hoofd />
           <LinkKnop knop={config.formulierKnop} standaard="Naar het formulier" openen={config.knoppen.openen} hoofd={!(d.knop.aan && d.knop.url)} />
-          <div className="mt-1 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-1 flex flex-wrap items-center justify-start gap-3">
             {opties.opnieuw && <button type="button" onClick={opnieuw} className={KNOP_ZACHT}>{t.opnieuw}</button>}
-            {opties.delen && <DeelKnop titel={config.titel} sjabloon={opties.delenTekst} eigenLink={opties.delenUrl} className={KNOP_ZACHT} />}
+            {opties.delen && <DeelKnop titel={config.titel} sjabloon={opties.delenTekst} eigenLink={opties.delenUrl} className={KNOP_DEEL} />}
           </div>
         </div>
       </div>
@@ -308,7 +346,7 @@ export default function Quiz({ config: ruweConfig, embed = false, preview = fals
         {scherm === 'vraag' && vraagScherm}
         {scherm === 'uitslag' && uitslagScherm}
         {config.footer && (
-          <p className="font-onder mt-8 text-center text-xs opacity-70">{maakOpmaak(config.footer)}</p>
+          <p className="font-onder mt-8 text-left text-xs opacity-70">{maakOpmaak(config.footer)}</p>
         )}
       </main>
     </div>
