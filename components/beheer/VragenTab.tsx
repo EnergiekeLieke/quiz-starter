@@ -182,7 +182,7 @@ export default function VragenTab({ config, setConfig, naarUitslag }: Props) {
                   disabled={config.vragen.length >= MAX_VRAGEN}
                   onClick={() => zetVragen((l) => [...l.slice(0, i + 1), JSON.parse(JSON.stringify(v)) as Vraag, ...l.slice(i + 1)])}
                 >
-                  Dubbel deze vraag
+                  Dupliceer deze vraag
                 </button>
                 <button
                   type="button"
